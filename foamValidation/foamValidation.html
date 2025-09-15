@@ -1,0 +1,47 @@
+<!-- Form validation
+5) Prevent form submission if fields are empty. -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validation</title>
+</head>
+<body>
+    <h2>Form validation</h2>
+    <form id="values">
+        <label>
+            Name:<input type="text" id="name" placeholder="Enter Name here"/>
+        </label>
+
+        <button type="submit">Submit</button>
+        <p id="error" style="color: red;"></p>
+
+    </form>
+    <script>
+
+        const form=document.getElementById("values");
+        const name=document.getElementById("name");
+        const email=document.getElementById("email");
+        const error=document.getElementById("error");
+
+        const change=(event)=>{
+                event.preventDefault(); // Prevent the default form submission and prevent it from reloading
+            if(name.value===""){
+                error.style.color="red";
+                error.textContent="Can't leave it empty !";
+            }else{
+                error.style.color="green";
+                error.textContent="Submission done !";
+                
+            }
+        };
+        
+        form.addEventListener("submit",change)
+    </script>
+
+    
+</body>
+</html>
